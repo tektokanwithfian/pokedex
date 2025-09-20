@@ -1,0 +1,52 @@
+import { useInfiniteQuery } from '@tanstack/react-query'
+
+import { get } from '@/src/interface/api'
+import type { Paging, Query } from '@/src/types/search'
+
+export function useFetchPaginate<T>({
+  name,
+  query,
+  paging,
+}: {
+  name: string
+  query: Query
+  paging: Paging
+}) {
+  const key = `paginate-${name}-${query.filter}`
+  return useInfiniteQuery({
+    queryKey: [key],
+    queryFn: async ({
+      pageParam,
+    }): Promise<{
+      items: Array<T>
+      paging?: Paging
+      query?: Query
+      next: number | null
+    }> => {
+      const params = {
+        name,
+        paging: { ...paging, page: pageParam },
+        query,
+      } as { name: string; paging: Paging; query: Query }
+
+      const { result, error } = await get<T>(params)
+
+      if (!result && error) {
+        throw new Error(`Error while fetching: ${error.message}`)
+      }
+
+      const next = pageParam + 1
+
+      return {
+        items: result!.items,
+        paging: result!.paging,
+        query: result!.query,
+        next: next <= result!.paging!.total! ? next : null,
+      }
+    },
+    staleTime: 1 * 60 * 1000,
+    initialPageParam: 1,
+    getNextPageParam: (p) => p.next,
+    enabled: !!name,
+  })
+}
