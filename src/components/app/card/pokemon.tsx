@@ -5,8 +5,12 @@ import { ThemedText } from '@/src/components/app/theme/text'
 import { useImage } from '@/src/hooks/use-image'
 import type { Pokemon } from '@/src/types/pokemon'
 
-export function PokemonCard({ pokemon }: { pokemon: Pokemon }) {
-  const { data: signedUrl, isLoading, error } = useImage({ key: pokemon.imageUrl })
+function Card(
+  { item }:
+  { item: Pokemon },
+) {
+  console.log('card item :>> ', item)
+  const { data: signedUrl, isLoading, error } = useImage({ key: item.imageUrl })
 
   if (isLoading) {
     return <ThemedText>Loading image...</ThemedText>
@@ -23,11 +27,11 @@ export function PokemonCard({ pokemon }: { pokemon: Pokemon }) {
         style={styles.image}
         cachePolicy="memory-disk"
       />
-      <ThemedText type="subtitle">{pokemon.name}</ThemedText>
+      <ThemedText type="subtitle">{item.name}</ThemedText>
       <View style={styles.attributes}>
-        <Text>HP: {pokemon.hp}</Text>
-        <Text>ATK: {pokemon.attack}</Text>
-        <Text>DEF: {pokemon.defense}</Text>
+        <Text>HP: {item.hp}</Text>
+        <Text>ATK: {item.attack}</Text>
+        <Text>DEF: {item.defense}</Text>
       </View>
     </View>
   )
@@ -53,3 +57,5 @@ const styles = StyleSheet.create({
     gap: 16,
   },
 })
+
+export default Card

@@ -3,7 +3,7 @@ import { debounce } from 'lodash'
 import React, { useMemo } from 'react'
 import { ActivityIndicator, RefreshControl, StyleSheet, View } from 'react-native'
 
-import { PokemonCard } from '@/src/components/app/card/pokemon'
+import Card from '@/src/components/app/card/pokemon'
 import { Colors } from '@/src/constants/theme'
 import { useFetchPaginate } from '@/src/hooks/use-fetch-paginate'
 import type { Pokemon } from '@/src/types/pokemon'
@@ -21,6 +21,7 @@ function Screen({ params }: Props) {
     isFetchingNextPage,
     refetch,
     isRefetching,
+    isLoading,
   } = useFetchPaginate<Pokemon>(params)
 
   const pokemons = useMemo(
@@ -40,9 +41,20 @@ function Screen({ params }: Props) {
 
   console.log('pokemons :>> ', pokemons)
 
+  if (isLoading) {
+    return (
+      <View style={styles.grid}>
+        {Array.from({ length: 6 }).map((_, index) => (
+          <View key={index} style={styles.skeletonCard} />
+        ))}
+      </View>
+    )
+  }
+
   return (
     <View style={styles.grid}>
       <FlashList
+        style={{ flex: 1, zIndex: 5 }}
         data={pokemons}
         drawDistance={500}
         keyExtractor={(item) => item.id.toString()}
@@ -54,7 +66,7 @@ function Screen({ params }: Props) {
           />
         }
         renderItem={({ item }) => (
-          <PokemonCard pokemon={item} />
+          <Card item={item} />
         )}
         onEndReachedThreshold={0.4}
         onEndReached={handleEndReached}
@@ -76,6 +88,11 @@ const styles = StyleSheet.create({
   grid: {
     flexDirection: 'column',
     gap: 16,
+  },
+  skeletonCard: {
+    height: 220,
+    borderRadius: 12,
+    backgroundColor: '#e0e0e0',
   },
 })
 

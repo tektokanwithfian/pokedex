@@ -43,7 +43,7 @@ export function useFetchPaginate<T>({
         items: result.items,
         paging: result.paging,
         query: result.query,
-        next: next <= result.paging!.total! ? next : null,
+        next: pageParam < result.paging!.total! ? next : null,
       }
     },
     // staleTime: 1 * 60 * 1000,
