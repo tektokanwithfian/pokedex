@@ -1,11 +1,8 @@
-import { FlashList } from '@shopify/flash-list'
-import { debounce } from 'lodash'
-import React, { useMemo } from 'react'
-import { ActivityIndicator, RefreshControl, StyleSheet, View } from 'react-native'
+import React from 'react'
+import { ScrollView, StyleSheet, View } from 'react-native'
 
 import Card from '@/src/components/app/card/pokemon'
-import { Colors } from '@/src/constants/theme'
-import { useFetchPaginate } from '@/src/hooks/use-fetch-paginate'
+import { useFetch } from '@/src/hooks/use-fetch'
 import type { Pokemon } from '@/src/types/pokemon'
 import type { Params } from '@/src/types/search'
 
@@ -14,32 +11,7 @@ interface Props {
 }
 
 function Screen({ params }: Props) {
-  const {
-    data,
-    fetchNextPage,
-    hasNextPage,
-    isFetchingNextPage,
-    refetch,
-    isRefetching,
-    isLoading,
-  } = useFetchPaginate<Pokemon>(params)
-
-  const pokemons = useMemo(
-    () => data?.pages.flatMap((page) => page.items) || [],
-    [data],
-  )
-
-  const handleEndReached = useMemo(
-    () =>
-      debounce(() => {
-        if (hasNextPage && !isFetchingNextPage) {
-          fetchNextPage()
-        }
-      }, 300),
-    [hasNextPage, isFetchingNextPage, fetchNextPage],
-  )
-
-  console.log('pokemons :>> ', pokemons)
+  const { data, isLoading } = useFetch<Pokemon>(params)
 
   if (isLoading) {
     return (
@@ -52,35 +24,13 @@ function Screen({ params }: Props) {
   }
 
   return (
-    <View style={styles.grid}>
-      <FlashList
-        style={{ flex: 1, zIndex: 5 }}
-        data={pokemons}
-        drawDistance={500}
-        keyExtractor={(item) => item.id.toString()}
-        refreshControl={
-          <RefreshControl
-            tintColor={Colors.light.tint}
-            refreshing={isRefetching}
-            onRefresh={refetch}
-          />
-        }
-        renderItem={({ item }) => (
-          <Card item={item} />
-        )}
-        onEndReachedThreshold={0.4}
-        onEndReached={handleEndReached}
-        ListFooterComponent={
-          isFetchingNextPage ? (
-            <ActivityIndicator
-              color={Colors.light.tint}
-              size="small"
-              style={{ marginBottom: 5 }}
-            />
-          ) : null
-        }
-      />
-    </View>
+    <ScrollView>
+      <View style={styles.grid}>
+        {data?.items.map((item) => (
+          <Card key={item.id} item={item} />
+        ))}
+      </View>
+    </ScrollView>
   )
 }
 

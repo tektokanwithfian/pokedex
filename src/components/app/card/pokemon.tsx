@@ -12,16 +12,18 @@ function Card(
   console.log('card item :>> ', item)
   const { data: signedUrl, isLoading, error } = useImage({ key: item.imageUrl })
 
-  if (isLoading) {
-    return <ThemedText>Loading image...</ThemedText>
-  }
-
-  if (error) {
-    return <ThemedText>Error loading image</ThemedText>
-  }
-
   return (
     <View style={styles.card}>
+      {isLoading && (
+        <ThemedText style={styles.image}>
+          Loading image...
+        </ThemedText>
+      )}
+      {error && (
+        <ThemedText style={styles.image}>
+          Error loading image
+        </ThemedText>
+      )}
       <Image
         source={{ uri: signedUrl }}
         style={styles.image}
