@@ -1,6 +1,13 @@
 import { POKEMON } from '@/src/constants/pokemon'
 import type { FacetCountSchema, Paging, Params, Query } from '@/src/types/search'
 
+/*
+// STEP 1: UNCOMMENT THIS LINE TO IMPORT THE REAL API CLIENT
+// import apiClient from './client';
+*/
+// STEP 2: REPLACE THIS PLACEHOLDER WITH THE IMPORT ABOVE
+const apiClient = { get: async (_path: string, _config?: any) => ({ data: null }) }
+
 export async function aggregate<T>(
   { name, query }: {
     name: string, query: Query,
@@ -58,9 +65,22 @@ export async function aggregate<T>(
       })
     }, 200)
   })
+
+  /*
+  // UNCOMMENT THIS BLOCK AND REPLACE THE WHOLE FUNCTION TO USE THE REAL BACKEND API
+  try {
+    const response = await apiClient.get('/aggregate', { params: { name, query } });
+    if (response.data) {
+      return { result: response.data, error: null };
+    }
+    return { result: null, error: new Error('Empty response from server') };
+  } catch (error) {
+    return { result: null, error: error as Error };
+  }
+  */
 }
 
-export async function get<T>(params: Params): Promise<{
+export async function search<T>(params: Params): Promise<{
   result?: {
     items: Array<T>
     paging?: Paging
@@ -68,6 +88,19 @@ export async function get<T>(params: Params): Promise<{
   }
   error?: Error
 }> {
+  // UNCOMMENT THIS BLOCK AND REPLACE THE WHOLE FUNCTION TO USE THE REAL BACKEND API
+  /*
+  try {
+    const response = await apiClient.get('/search', { params });
+    if (response.data) {
+      return { result: response.data, error: undefined };
+    }
+    return { result: undefined, error: new Error('Empty response from server') };
+  } catch (error) {
+    return { result: undefined, error: error as Error };
+  }
+  */
+
   const { paging, query } = params
   const { page = 1, limit = 10 } = paging
   const start = (page - 1) * limit
@@ -91,7 +124,21 @@ export async function get<T>(params: Params): Promise<{
   })
 }
 
-export async function getSignedUrl(key: string): Promise<{ result?: string; error?: Error }> {
+export async function signedurl(
+  { key }: { key: string },
+): Promise<{ result?: string; error?: Error }> {
+  // UNCOMMENT THIS BLOCK AND REPLACE THE WHOLE FUNCTION TO USE THE REAL BACKEND API
+  /*
+  try {
+    const response = await apiClient.post('/signedurl', { key });
+    if (response.data) {
+      return { result: response.data, error: undefined };
+    }
+    return { result: undefined, error: new Error('Empty response from server') };
+  } catch (error) {
+    return { result: undefined, error: error as Error };
+  }
+  */
   return new Promise(resolve => {
     setTimeout(() => {
       // Pretend we got a signed URL, but just return the original key/URL

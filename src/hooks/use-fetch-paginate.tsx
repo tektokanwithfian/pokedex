@@ -1,6 +1,6 @@
 import { useInfiniteQuery } from '@tanstack/react-query'
 
-import { get } from '@/src/interface/api'
+import { search } from '@/src/interface/api'
 import type { Paging, Query } from '@/src/types/search'
 
 export function useFetchPaginate<T>({
@@ -29,7 +29,7 @@ export function useFetchPaginate<T>({
         query,
       } as { name: string; paging: Paging; query: Query }
 
-      const { result, error } = await get<T>(params)
+      const { result, error } = await search<T>(params)
       if (!result) {
         throw new Error('Error while fetching')
       }

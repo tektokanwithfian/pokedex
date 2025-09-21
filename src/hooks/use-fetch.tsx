@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { get } from '@/src/interface/api'
+import { search } from '@/src/interface/api'
 import type { Paging, Query } from '@/src/types/search'
 
 export function useFetch<T>({
@@ -22,7 +22,7 @@ export function useFetch<T>({
     }> => {
       const params = { name, paging, query }
 
-      const { result, error } = await get<T>(params)
+      const { result, error } = await search<T>(params)
 
       if (!result && error) {
         throw new Error(`Error while fetching: ${error.message}`)

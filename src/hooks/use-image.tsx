@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { getSignedUrl } from '../interface/api'
+import { signedurl } from '../interface/api'
 
 export function useImage({
   key,
@@ -10,7 +10,7 @@ export function useImage({
   return useQuery({
     queryKey: [key],
     queryFn: async () => {
-      const { result, error } = await getSignedUrl(key)
+      const { result, error } = await signedurl({ key })
 
       if (error) {
         throw new Error('Error while fetching signed URL')
