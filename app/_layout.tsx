@@ -4,7 +4,7 @@ import { Stack } from 'expo-router'
 import { StatusBar } from 'expo-status-bar'
 import 'react-native-reanimated'
 
-import { useColorScheme } from '@/src/hooks/use-color-scheme'
+import { useColorScheme } from '@/src/services/hooks/use-color-scheme'
 
 const queryClient = new QueryClient()
 

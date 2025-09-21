@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 
 import { Colors } from '@/src/constants/theme'
-import { useAggregate } from '@/src/hooks/use-aggregate'
+import { useAggregate } from '@/src/services/hooks/use-aggregate'
 import type { FilterLabel } from '@/src/types/search'
 
 interface Props {

@@ -2,7 +2,7 @@ import React from 'react'
 import { ScrollView, StyleSheet, View } from 'react-native'
 
 import Card from '@/src/components/app/card/pokemon'
-import { useFetch } from '@/src/hooks/use-fetch'
+import { useSearch } from '@/src/services/hooks/use-search'
 import type { Pokemon } from '@/src/types/pokemon'
 import type { Params } from '@/src/types/search'
 
@@ -11,7 +11,7 @@ interface Props {
 }
 
 function Screen({ params }: Props) {
-  const { data, isLoading } = useFetch<Pokemon>(params)
+  const { data, isLoading } = useSearch<Pokemon>(params)
 
   if (isLoading) {
     return (

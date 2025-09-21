@@ -5,7 +5,7 @@ import { ThemedText } from '@/src/components/app/theme/text'
 import { ThemedView } from '@/src/components/app/theme/view'
 import { IconSymbol } from '@/src/components/ui/icon-symbol'
 import { Colors } from '@/src/constants/theme'
-import { useColorScheme } from '@/src/hooks/use-color-scheme'
+import { useColorScheme } from '@/src/services/hooks/use-color-scheme'
 
 import type { PropsWithChildren } from 'react'
 

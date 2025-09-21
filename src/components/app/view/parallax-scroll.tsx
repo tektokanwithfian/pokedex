@@ -7,8 +7,8 @@ import Animated, {
 } from 'react-native-reanimated'
 
 import { ThemedView } from '@/src/components/app/theme/view'
-import { useColorScheme } from '@/src/hooks/use-color-scheme'
-import { useThemeColor } from '@/src/hooks/use-theme-color'
+import { useColorScheme } from '@/src/services/hooks/use-color-scheme'
+import { useThemeColor } from '@/src/services/hooks/use-theme-color'
 
 import type { PropsWithChildren, ReactElement } from 'react'
 

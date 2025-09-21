@@ -2,11 +2,11 @@ import axios from 'axios'
 
 const API_BASE_URL = 'https://api.pokedex.com'
 
-const apiClient = axios.create({
+const client = axios.create({
   baseURL: API_BASE_URL,
   headers: {
     'Content-Type': 'application/json',
   },
 })
 
-export default apiClient
+export default client

@@ -1,9 +1,9 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { search } from '@/src/interface/api'
+import { search } from '@/src/services/interface/api'
 import type { Paging, Query } from '@/src/types/search'
 
-export function useFetch<T>({
+export function useSearch<T>({
   name,
   query,
   paging,

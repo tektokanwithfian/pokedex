@@ -1,7 +1,7 @@
 import { Image } from 'expo-image'
 import { StyleSheet } from 'react-native'
 
-import ReactLogo from '@/assets/images/partial-react-logo.png'
+import ReactLogo from '@/src/assets/images/partial-react-logo.png'
 import ParallaxScrollView from '@/src/components/app/view/parallax-scroll'
 
 import Description from './components/description'

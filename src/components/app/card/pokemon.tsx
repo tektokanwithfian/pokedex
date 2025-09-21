@@ -2,7 +2,7 @@ import { Image } from 'expo-image'
 import { StyleSheet, Text, View } from 'react-native'
 
 import { ThemedText } from '@/src/components/app/theme/text'
-import { useImage } from '@/src/hooks/use-image'
+import { useImage } from '@/src/services/hooks/use-image'
 import type { Pokemon } from '@/src/types/pokemon'
 
 function Card(

@@ -4,7 +4,7 @@ import React from 'react'
 
 import { HapticTab } from '@/src/components/haptic-tab'
 import { Colors } from '@/src/constants/theme'
-import { useColorScheme } from '@/src/hooks/use-color-scheme'
+import { useColorScheme } from '@/src/services/hooks/use-color-scheme'
 
 function Layout() {
   const colorScheme = useColorScheme()

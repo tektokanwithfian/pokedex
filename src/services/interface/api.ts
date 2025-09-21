@@ -3,10 +3,10 @@ import type { FacetCountSchema, Paging, Params, Query } from '@/src/types/search
 
 /*
 // STEP 1: UNCOMMENT THIS LINE TO IMPORT THE REAL API CLIENT
-// import apiClient from './client';
+// import client from '@/src/services/adapter/api/axios';
 */
 // STEP 2: REPLACE THIS PLACEHOLDER WITH THE IMPORT ABOVE
-const apiClient = { get: async (_path: string, _config?: any) => ({ data: null }) }
+const client = { get: async (_path: string, _config?: any) => ({ data: null }) }
 
 export async function aggregate<T>(
   { name, query }: {
@@ -69,7 +69,7 @@ export async function aggregate<T>(
   /*
   // UNCOMMENT THIS BLOCK AND REPLACE THE WHOLE FUNCTION TO USE THE REAL BACKEND API
   try {
-    const response = await apiClient.get('/aggregate', { params: { name, query } });
+    const response = await client.get('/aggregate', { params: { name, query } });
     if (response.data) {
       return { result: response.data, error: null };
     }
@@ -91,7 +91,7 @@ export async function search<T>(params: Params): Promise<{
   // UNCOMMENT THIS BLOCK AND REPLACE THE WHOLE FUNCTION TO USE THE REAL BACKEND API
   /*
   try {
-    const response = await apiClient.get('/search', { params });
+    const response = await client.get('/search', { params });
     if (response.data) {
       return { result: response.data, error: undefined };
     }
@@ -130,7 +130,7 @@ export async function signedurl(
   // UNCOMMENT THIS BLOCK AND REPLACE THE WHOLE FUNCTION TO USE THE REAL BACKEND API
   /*
   try {
-    const response = await apiClient.post('/signedurl', { key });
+    const response = await client.post('/signedurl', { key });
     if (response.data) {
       return { result: response.data, error: undefined };
     }

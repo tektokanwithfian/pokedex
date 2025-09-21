@@ -1,9 +1,9 @@
 import { useInfiniteQuery } from '@tanstack/react-query'
 
-import { search } from '@/src/interface/api'
+import { search } from '@/src/services/interface/api'
 import type { Paging, Query } from '@/src/types/search'
 
-export function useFetchPaginate<T>({
+export function useSearchPaginate<T>({
   name,
   query,
   paging,

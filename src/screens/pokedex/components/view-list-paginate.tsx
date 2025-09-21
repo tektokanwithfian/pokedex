@@ -5,7 +5,7 @@ import { ActivityIndicator, RefreshControl, StyleSheet, View } from 'react-nativ
 
 import Card from '@/src/components/app/card/pokemon'
 import { Colors } from '@/src/constants/theme'
-import { useFetchPaginate } from '@/src/hooks/use-fetch-paginate'
+import { useSearchPaginate } from '@/src/services/hooks/use-search-paginate'
 import type { Pokemon } from '@/src/types/pokemon'
 import type { Params } from '@/src/types/search'
 
@@ -22,7 +22,7 @@ function Screen({ params }: Props) {
     refetch,
     isRefetching,
     isLoading,
-  } = useFetchPaginate<Pokemon>(params)
+  } = useSearchPaginate<Pokemon>(params)
 
   const pokemons = useMemo(
     () => data?.pages.flatMap((page) => page.items) || [],

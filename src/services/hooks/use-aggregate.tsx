@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { aggregate } from '@/src/interface/api'
+import { aggregate } from '@/src/services/interface/api'
 import type { Query } from '@/src/types/search'
 
 export function useAggregate<T>({
