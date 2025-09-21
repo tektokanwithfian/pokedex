@@ -52,6 +52,7 @@ function Screen({
           {
             orders.map((o) => (
               <TouchableOpacity
+                key={o.value}
                 style={styles.dropdownItem}
                 onPress={() => handleSort(o.value)}
               >

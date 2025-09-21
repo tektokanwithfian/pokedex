@@ -4,7 +4,6 @@ import { Animated, StyleSheet, TouchableOpacity } from 'react-native'
 
 function Screen() {
   const [isOpen, seOpen] = useState(false)
-  const [filters, setFilters] = useState({ hp: 50, attack: 50, defense: 50 })
   const menu = useState(new Animated.Value(300))[0]
 
   const toggleMenu = () => {

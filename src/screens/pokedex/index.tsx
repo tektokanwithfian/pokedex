@@ -5,10 +5,11 @@ import { Animated, StyleSheet, View } from 'react-native'
 import { Colors } from '@/src/constants/theme'
 import type { FilterLabel, Params } from '@/src/types/search'
 
-import List from './components/list'
-import Option from './components/option/view'
-import Slider from './components/slider'
-import Title from './components/title'
+import Label from './components/view-label'
+import List from './components/view-list'
+import Option from './components/view-option/view'
+import Slider from './components/view-slider/view'
+import Title from './components/view-title'
 
 function Screen() {
   const [loaded, setLoaded] = useState(false)
@@ -73,12 +74,19 @@ function Screen() {
           setParams={setParams}
           toggle={toggle}
         />
+        <Label
+          labels={labels}
+          params={params}
+          setLabels={setLabels}
+          setParams={setParams}
+        />
         <List params={params} />
       </View>
       {open && (
         <Slider
           labels={labels}
           params={params}
+          slideAnim={slideAnim}
           setLabels={setLabels}
           setParams={setParams}
           toggle={toggle}

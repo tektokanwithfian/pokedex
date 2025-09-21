@@ -35,14 +35,6 @@ function Screen({
   setLabels,
   toggle,
 }: Props) {
-  // if (isLoading) {
-  //   return <ThemedText>Loading...</ThemedText>
-  // }
-
-  // if (error) {
-  //   return <ThemedText>Error: {error.message}</ThemedText>
-  // }
-
   return (
     <View style={styles.search}>
       <Search

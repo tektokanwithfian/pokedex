@@ -45,3 +45,17 @@ export interface Order {
   label: string
   value: string
 }
+
+export interface FacetStats {
+  avg: number
+  max: number
+  min: number
+  sum: number
+  total: number
+}
+
+export interface FacetCountSchema<T = Record<string, any>> {
+  counts: T[]
+  fieldName: string
+  stats: FacetStats
+}

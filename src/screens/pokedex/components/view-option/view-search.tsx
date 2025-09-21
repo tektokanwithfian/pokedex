@@ -13,6 +13,19 @@ function Screen({ params, setParams }: Props) {
     <TextInput
       style={styles.searchInput}
       placeholder="Search Pokemon..."
+      value={params.query.keyword || ''}
+      onChangeText={
+        (keyword) => {
+          setParams({
+            ...params,
+            query: {
+              ...params.query,
+              keyword,
+              field: 'name,hp,attack,defense',
+            },
+          })
+        }
+      }
     />
   )
 }
