@@ -12,7 +12,7 @@ export function useFetchPaginate<T>({
   query: Query
   paging: Paging
 }) {
-  const key = `paginate-${name}-${query.filter}`
+  const key = `paginate-${name}-${query?.filter}`
   return useInfiniteQuery({
     queryKey: [key],
     queryFn: async ({
@@ -30,23 +30,25 @@ export function useFetchPaginate<T>({
       } as { name: string; paging: Paging; query: Query }
 
       const { result, error } = await get<T>(params)
-
-      if (!result && error) {
-        throw new Error(`Error while fetching: ${error.message}`)
+      if (!result) {
+        throw new Error('Error while fetching')
+      }
+      if (error) {
+        throw error
       }
 
       const next = pageParam + 1
 
       return {
-        items: result!.items,
-        paging: result!.paging,
-        query: result!.query,
-        next: next <= result!.paging!.total! ? next : null,
+        items: result.items,
+        paging: result.paging,
+        query: result.query,
+        next: next <= result.paging!.total! ? next : null,
       }
     },
-    staleTime: 1 * 60 * 1000,
+    // staleTime: 1 * 60 * 1000,
     initialPageParam: 1,
     getNextPageParam: (p) => p.next,
-    enabled: !!name,
+    // enabled: !!name,
   })
 }

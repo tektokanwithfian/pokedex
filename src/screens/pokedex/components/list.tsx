@@ -4,7 +4,7 @@ import React, { useMemo } from 'react'
 import { ActivityIndicator, RefreshControl, StyleSheet, View } from 'react-native'
 
 import { PokemonCard } from '@/src/components/app/card/pokemon'
-import { useDebounce } from '@/src/hooks/use-debounce'
+import { Colors } from '@/src/constants/theme'
 import { useFetchPaginate } from '@/src/hooks/use-fetch-paginate'
 import type { Pokemon } from '@/src/types/pokemon'
 import type { Params } from '@/src/types/search'
@@ -14,7 +14,6 @@ interface Props {
 }
 
 function Screen({ params }: Props) {
-  const debouncedParams = useDebounce(params, 200)
   const {
     data,
     fetchNextPage,
@@ -22,7 +21,7 @@ function Screen({ params }: Props) {
     isFetchingNextPage,
     refetch,
     isRefetching,
-  } = useFetchPaginate<Pokemon>(debouncedParams)
+  } = useFetchPaginate<Pokemon>(params)
 
   const pokemons = useMemo(
     () => data?.pages.flatMap((page) => page.items) || [],
@@ -46,10 +45,10 @@ function Screen({ params }: Props) {
       <FlashList
         data={pokemons}
         drawDistance={500}
-        keyExtractor={(item) => item.imageUrl}
+        keyExtractor={(item) => item.id.toString()}
         refreshControl={
           <RefreshControl
-            tintColor={'blue'}
+            tintColor={Colors.light.tint}
             refreshing={isRefetching}
             onRefresh={refetch}
           />
@@ -62,7 +61,7 @@ function Screen({ params }: Props) {
         ListFooterComponent={
           isFetchingNextPage ? (
             <ActivityIndicator
-              color="blue"
+              color={Colors.light.tint}
               size="small"
               style={{ marginBottom: 5 }}
             />

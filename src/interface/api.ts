@@ -20,7 +20,11 @@ export async function get<T>(params: Params): Promise<{
       resolve({
         result: {
           items: paginatedItems as unknown as Array<T>,
-          paging: { ...paging, total: POKEMON.length },
+          paging: {
+            ...paging,
+            count: POKEMON.length,
+            total: Math.ceil(POKEMON.length / paging.limit!),
+          },
           query,
         },
       })

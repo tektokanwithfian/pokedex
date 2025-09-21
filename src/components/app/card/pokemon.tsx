@@ -42,6 +42,7 @@ const styles = StyleSheet.create({
     gap: 8,
     borderWidth: 1,
     borderColor: '#e0e0e0',
+    zIndex: 10,
   },
   image: {
     width: 150,
